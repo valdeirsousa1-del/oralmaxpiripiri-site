@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://oralmaxpiripiri.com.br/sitemap.xml
