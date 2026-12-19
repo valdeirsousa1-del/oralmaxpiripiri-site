@@ -309,6 +309,17 @@ footer .rt{margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,25
 WA_ICON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9s-.5-.1-.7.1-.8.9-.9 1.1-.3.2-.6.1a7.9 7.9 0 0 1-2.3-1.4 8.8 8.8 0 0 1-1.6-2c-.2-.3 0-.4.1-.6l.4-.5.3-.5a.6.6 0 0 0 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1.1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.5 13.5 0 0 0 5.2 4.6c.7.3 1.3.5 1.7.6a4.2 4.2 0 0 0 1.9.1 3.2 3.2 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.3zM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm8.4-18.2A11.8 11.8 0 0 0 1.8 17.8L.1 24l6.4-1.7A11.8 11.8 0 0 0 12 23.7 11.8 11.8 0 0 0 20.4 3.6z"/></svg>'
 
 
+# Google Ads: tag do Google + conversão "Clique no WhatsApp (site)" em todo link wa.me
+ADS_ID = "AW-879347338"
+ADS_WHATSAPP_SEND_TO = "AW-879347338/qQsXCN74-M8dEIqNp6MD"
+ADS_TAG = f"""<script async src="https://www.googletagmanager.com/gtag/js?id={ADS_ID}"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}
+gtag('js',new Date());gtag('config','{ADS_ID}');
+document.addEventListener('click',function(e){{var a=e.target.closest&&e.target.closest('a[href*="wa.me/"]');if(a){{gtag('event','conversion',{{'send_to':'{ADS_WHATSAPP_SEND_TO}','value':1.0,'currency':'BRL'}});}}}},true);
+</script>"""
+
+
 def head(title: str, desc: str, path: str, extra: str = "") -> str:
     url = DOMAIN + path
     return f"""<!DOCTYPE html>
@@ -333,6 +344,7 @@ def head(title: str, desc: str, path: str, extra: str = "") -> str:
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/estilo.css">
 {extra}
+{ADS_TAG}
 </head>
 <body>
 <header class="topo"><div class="wrap">
@@ -362,7 +374,7 @@ def footer() -> str:
     <div><h4>Horário</h4><p>Segunda a sexta: 8h30 às 19h<br>Sábado: 9h às 12h<br>Domingo: fechado</p>
       <p><a href="{REVIEW_URL}" target="_blank" rel="noopener">⭐ Avalie a clínica no Google</a></p></div>
   </div>
-  <div class="rt">Oralmax Odontologia · Responsável técnico: {RT}. As informações deste site são educativas e não substituem a avaliação presencial. A indicação de cada tratamento depende de consulta com o cirurgião-dentista.</div>
+  <div class="rt">Oralmax Odontologia · Responsável técnico: {RT}. As informações deste site são educativas e não substituem a avaliação presencial. A indicação de cada tratamento depende de consulta com o cirurgião-dentista.<br>Este site usa a tag do Google Ads (cookies) apenas para medir visitas e contatos pelo WhatsApp vindos de anúncios; nenhum dado de saúde é enviado.</div>
 </div></footer>
 <a class="btn btn-whats flutuante" href="{wa('Olá! Vim pelo site da Oralmax e gostaria de agendar uma avaliação.')}" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">{WA_ICON} WhatsApp</a>
 </body>
